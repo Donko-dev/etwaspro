@@ -1,0 +1,118 @@
+/* ============================================================================
+   ETWAS — thème 2026 (surcharge de EtwasShell.css). Powered by EMPIRE CODE HUB.
+   On GARDE le marine officiel #082045 (couleur du logo) ; on ajoute un bleu vif
+   d'action, un ambre rare pour les offres, des surfaces douces et des rayons
+   généreux. Aucune police externe : fonctionne 100 % hors connexion.
+   ============================================================================ */
+:root{
+  --etwas-navy:#082045; --etwas-navy-2:#0d2d5e; --etwas-ink:#050f22;
+  --etwas-blue:#2F6FE4; --etwas-blue-2:#6FA0F5; --etwas-amber:#F5B544;
+  --shell-bg:#F4F7FC; --shell-surface:#FFFFFF; --shell-text:#0A1526; --shell-muted:#52627E;
+  --shell-border:rgba(8,32,69,.10);
+  --radius:18px; --radius-sm:12px;
+  --shadow:0 1px 2px rgba(8,32,69,.05), 0 8px 24px -10px rgba(8,32,69,.18);
+}
+html[data-theme="dark"]{
+  --shell-bg:#08111F; --shell-surface:#0F1C31; --shell-text:#EEF3FB; --shell-muted:#9FB0C9; --shell-border:rgba(255,255,255,.10);
+  --shadow:0 1px 2px rgba(0,0,0,.4), 0 10px 28px -12px rgba(0,0,0,.6);
+}
+body{ font-family:"Inter","SF Pro Text",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif; -webkit-font-smoothing:antialiased; }
+
+/* ---- bandeau démo ---- */
+#etwasDemoBanner{ background:var(--etwas-amber); color:#3a2600; font-size:11px; font-weight:800; letter-spacing:.06em; text-align:center; padding:5px 10px; text-transform:uppercase; }
+
+/* ---- barre du haut ---- */
+#etwasTopBar{ background:linear-gradient(135deg,var(--etwas-ink) 0%,var(--etwas-navy) 55%,var(--etwas-navy-2) 100%); padding:10px 14px calc(10px); padding-top:max(10px, env(safe-area-inset-top)); box-shadow:0 1px 0 rgba(255,255,255,.06) inset, 0 6px 18px -8px rgba(5,15,34,.6); position:relative; z-index:5; }
+#etwasTopBar .brand img{ width:32px; height:32px; border-radius:9px; box-shadow:0 0 0 1px rgba(255,255,255,.16); }
+#etwasTopBar .brand-name{ font-size:15px; letter-spacing:.14em; }
+.top-ctrl-btn{ width:auto; min-width:34px; padding:0 10px; height:34px; border-radius:999px; background:rgba(255,255,255,.10); backdrop-filter:blur(6px); transition:background .15s, transform .1s; }
+.top-ctrl-btn:active{ transform:scale(.94); }
+#etwasConnStatus{ border-radius:999px; background:rgba(255,255,255,.10); }
+#etwasConnStatus .dot{ background:#3DDC97; box-shadow:0 0 0 3px rgba(61,220,151,.22); }
+#etwasConnStatus.offline .dot{ background:#F5B544; box-shadow:0 0 0 3px rgba(245,181,68,.22); }
+
+/* ---- barre d'onglets flottante ---- */
+#etwasTabBar{ background:rgba(8,32,69,.94); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); border-top:0; margin:0 12px; margin-bottom:max(8px, env(safe-area-inset-bottom)); padding:6px; border-radius:22px; gap:4px; box-shadow:0 10px 30px -10px rgba(5,15,34,.7), 0 0 0 1px rgba(255,255,255,.07) inset; }
+#etwasTabBar button{ border-radius:16px; padding:8px 4px 7px; font-size:11px; font-weight:700; letter-spacing:.02em; color:rgba(255,255,255,.58); transition:background .18s, color .18s; }
+#etwasTabBar button .ic{ width:22px; height:22px; display:block; font-size:0; }
+#etwasTabBar button.active{ color:#fff; background:linear-gradient(135deg,rgba(47,111,228,.55),rgba(47,111,228,.28)); box-shadow:0 0 0 1px rgba(111,160,245,.35) inset; }
+#etwasTabBar button.active .ic{ transform:none; }
+html[data-theme="dark"] #etwasTabBar{ background:rgba(15,28,49,.94); }
+
+/* ---- écran de démarrage ---- */
+#etwasBoot{ background:radial-gradient(circle at 50% 35%,var(--etwas-navy-2) 0%,var(--etwas-navy) 45%,var(--etwas-ink) 100%); }
+#etwasBoot .boot-logo{ width:96px; height:96px; border-radius:26px; box-shadow:0 18px 50px -12px rgba(47,111,228,.6); }
+.boot-typewriter{ font-size:22px; letter-spacing:.34em; }
+
+/* ---- accueil ---- */
+#etwasHome{ background:var(--shell-bg); }
+.home-hero{ position:relative; margin:14px -8px 6px; padding:34px 20px 30px; border-radius:26px; color:#fff; overflow:hidden;
+  background:radial-gradient(120% 90% at 85% -10%,rgba(47,111,228,.55) 0%,rgba(47,111,228,0) 55%), linear-gradient(160deg,var(--etwas-navy-2) 0%,var(--etwas-navy) 50%,var(--etwas-ink) 100%);
+  box-shadow:var(--shadow); }
+.home-hero h1{ color:#fff; letter-spacing:-.02em; }
+.home-hero .home-lede{ color:rgba(255,255,255,.82); }
+.home-hero .home-slogan, html[data-theme="dark"] .home-hero .home-slogan{ color:var(--etwas-blue-2); opacity:1; }
+.home-logo{ filter:drop-shadow(0 6px 18px rgba(0,0,0,.35)); background:#fff; border-radius:20px; padding:8px 14px; height:92px; }
+.home-install-btn{ background:linear-gradient(135deg,var(--etwas-blue),#1c56c4); box-shadow:0 10px 24px -8px rgba(47,111,228,.8); border-radius:999px; }
+.home-hero-link{ color:#fff; border-color:rgba(255,255,255,.28); background:rgba(255,255,255,.08); border-radius:999px; backdrop-filter:blur(4px); }
+.home-hero-link:active{ background:rgba(255,255,255,.18); }
+
+.home-downloads{ width:100%; max-width:520px; margin:0 0 18px; }
+.dl-title{ font-size:11px; font-weight:800; letter-spacing:.14em; text-transform:uppercase; color:rgba(255,255,255,.7); margin-bottom:8px; }
+.dl-row{ display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; }
+.dl-btn{ display:flex; flex-direction:column; gap:2px; text-align:left; text-decoration:none; color:#fff; padding:12px 14px; border-radius:var(--radius-sm); background:rgba(255,255,255,.10); box-shadow:0 0 0 1px rgba(255,255,255,.16) inset; }
+.dl-os{ font-weight:800; font-size:14px; } .dl-sub{ font-size:11px; opacity:.72; line-height:1.35; }
+.dl-ios{ cursor:default; }
+
+.home-section{ border-top:0; margin:14px 0; padding:26px 20px; background:var(--shell-surface); border-radius:var(--radius); box-shadow:var(--shadow); }
+.home-section-eyebrow{ display:inline-block; font-size:10.5px; font-weight:800; letter-spacing:.14em; color:var(--etwas-blue); background:rgba(47,111,228,.10); padding:5px 10px; border-radius:999px; margin-bottom:10px; }
+html[data-theme="dark"] .home-section-eyebrow{ color:#9FC1FF; background:rgba(111,160,245,.14); }
+.home-section h2{ letter-spacing:-.015em; }
+.home-feature{ background:var(--shell-bg); border:1px solid var(--shell-border); border-radius:var(--radius-sm); padding:16px; }
+.home-pricing-list li{ border-radius:var(--radius-sm); }
+.home-news-item{ border-radius:var(--radius-sm); border:1px solid var(--shell-border); background:var(--shell-bg); }
+.home-boosted-card{ border-radius:var(--radius-sm); overflow:hidden; box-shadow:var(--shadow); }
+.home-footer{ border-radius:26px 26px 0 0; margin-top:26px; background:linear-gradient(170deg,var(--etwas-navy) 0%,var(--etwas-ink) 100%); }
+
+/* ---- page de paiement ---- */
+#etwasPayment{ background:var(--shell-bg); color:var(--shell-text); }
+html[data-theme="dark"] #etwasPayment{ background:var(--shell-bg); }
+.pay-inner{ max-width:520px; padding:18px 16px 44px; }
+.pay-inner h1{ color:var(--shell-text); font-size:24px; letter-spacing:-.02em; }
+.pay-sub{ color:var(--shell-muted); font-size:13.5px; }
+.pay-back-btn{ border-radius:999px; }
+.pay-status{ border-radius:var(--radius-sm); padding:12px 14px; font-weight:700; }
+.pay-plans{ gap:10px; }
+.pay-plan{ background:var(--shell-surface); border:1.5px solid var(--shell-border); border-radius:var(--radius-sm); box-shadow:var(--shadow); transition:transform .12s, border-color .15s, box-shadow .15s; cursor:pointer; }
+.pay-plan:active{ transform:scale(.98); }
+.pay-plan.selected{ border-color:var(--etwas-blue); box-shadow:0 0 0 3px rgba(47,111,228,.22), var(--shadow); }
+.pay-plan .pp-label, .pay-plan .pp-new{ color:var(--shell-text); }
+.pay-plan .pp-badge{ background:var(--etwas-amber); color:#3a2600; border-radius:999px; font-weight:800; }
+.pay-gateway-btn{ border-radius:var(--radius-sm); border:0; padding:14px 12px; background:linear-gradient(135deg,var(--etwas-navy),var(--etwas-navy-2)); box-shadow:0 10px 22px -10px rgba(8,32,69,.7); transition:transform .1s; }
+.pay-gateway-btn:active{ transform:scale(.97); }
+.pay-gateway-btn#payPlisioBtn{ background:linear-gradient(135deg,#1c56c4,var(--etwas-blue)); }
+.pay-demo-btn{ width:100%; margin:0 0 12px; padding:12px; border:1.5px dashed var(--etwas-amber); background:rgba(245,181,68,.12); color:var(--shell-text); border-radius:var(--radius-sm); font-weight:800; cursor:pointer; }
+.pay-msg{ color:var(--shell-text); }
+.pay-box{ background:var(--shell-surface); border:1px solid var(--shell-border); border-radius:var(--radius-sm); padding:14px; margin:0 0 12px; box-shadow:var(--shadow); }
+.pay-box-t{ font-weight:800; font-size:14px; margin-bottom:4px; }
+.pay-box-p{ font-size:12.5px; color:var(--shell-muted); margin:0 0 8px; line-height:1.5; }
+.pay-box textarea{ width:100%; border-radius:10px; border:1px solid var(--shell-border); background:var(--shell-bg); color:var(--shell-text); padding:10px; font:11px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace; resize:none; word-break:break-all; }
+.pay-mini-btn{ margin-top:8px; padding:10px 16px; border:0; border-radius:999px; background:var(--etwas-blue); color:#fff; font-weight:800; cursor:pointer; }
+.pay-hint{ color:var(--shell-muted); }
+.pay-powered{ text-align:center; font-size:11px; color:var(--shell-muted); margin:14px 0 0; }
+.pay-powered strong{ color:var(--shell-text); letter-spacing:.06em; }
+@media (min-width:760px){ #etwasTabBar{ max-width:560px; margin-left:auto; margin-right:auto; } }
+
+/* ---- page ETWAS (superposition plein écran) ---- */
+#etwasPageOverlay{position:fixed;inset:0;z-index:80;display:flex;flex-direction:column;background:#fff}
+#etwasPageOverlay.etwas-hidden{display:none}
+.po-bar{display:flex;align-items:center;gap:12px;padding:10px 14px;padding-top:max(10px,env(safe-area-inset-top));background:linear-gradient(135deg,var(--etwas-ink),var(--etwas-navy));color:#fff}
+.po-bar button{border:0;border-radius:999px;background:rgba(255,255,255,.14);color:#fff;font-weight:800;padding:8px 14px;cursor:pointer}
+.po-title{font-weight:900;letter-spacing:.18em;font-size:13px}
+#poFrame{flex:1;width:100%;border:0;background:#fff}
+
+/* ---- annonces / bandeau, mode test ---- */
+#etwasAnnounce{background:var(--etwas-blue);color:#fff;font-size:12.5px;font-weight:700;padding:7px 38px 7px 12px;text-align:center;position:relative;line-height:1.4}
+#etwasAnnounce button{position:absolute;right:8px;top:50%;transform:translateY(-50%);border:0;background:rgba(255,255,255,.2);color:#fff;border-radius:50%;width:24px;height:24px;font-size:16px;line-height:1;cursor:pointer}
+.pay-test{background:var(--etwas-amber);color:#3a2600;font-weight:900;font-size:12px;letter-spacing:.08em;text-align:center;border-radius:10px;padding:6px 10px;margin:0 0 10px}
+#homeCustom .home-section-intro{line-height:1.7}
